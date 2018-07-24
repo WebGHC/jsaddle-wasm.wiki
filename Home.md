@@ -42,6 +42,14 @@ The communication can be done in following ways
 
     Perhaps use `/dev/jsaddle_pid_out`, `/dev/jsaddle_pid_in`
 
+    If the device-type is set as 'character device', then Haskell treats is as `Stream`
+
+    ``Stream :: IODeviceType`
+
+    From Haddocks -> A duplex communications channel (results in creation of a duplex Handle). The standard libraries use this device type when creating Handles for open sockets.
+
+    *So a single FD can be used for both read and write.*
+
   - Call special "driver" APIs
 
     Kernel level "driver" APIs can be implemented to do read/write in special ways.
