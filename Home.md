@@ -38,17 +38,18 @@ The communication can be done in following ways
     - SYS_Read
     - SYS_Poll / SYS_Select
 
-    What about multi-process support with single kernel?
-
-    Perhaps use `/dev/jsaddle_pid_out`, `/dev/jsaddle_pid_in`
-
     If the device-type is set as 'character device', then Haskell treats is as `Stream`
 
-    ``Stream :: IODeviceType`
+    `Stream :: IODeviceType`
 
-    From Haddocks -> A duplex communications channel (results in creation of a duplex Handle). The standard libraries use this device type when creating Handles for open sockets.
+    > From Haddocks -> A duplex communications channel (results in creation of a duplex Handle). The standard libraries use this device type when creating Handles for open sockets.
 
-    *So a single FD can be used for both read and write.*
+    **So a single FD can be used for both read and write.**
+
+    What about multi-process support with single kernel?
+
+    - Perhaps use `/dev/jsaddle_pid_out`, `/dev/jsaddle_pid_in`
+    - or just keep stuff isolated in kernel
 
   - Call special "driver" APIs
 
